@@ -4,6 +4,7 @@ import type { LoginDto, RegisterDto, AuthResponse } from './interfaces';
 
 export const authService = {
   async register(dto: RegisterDto): Promise<AuthResponse> {
+    console.log('I AM HERE');
     const { data } = await api.post<AuthResponse>('/auth/register', dto);
     
     if (data.accessToken) {
@@ -24,13 +25,7 @@ export const authService = {
   },
 
   async logout(): Promise<void> {
-    try {
-      await api.post('/auth/logout');
-    } catch (error) {
-      console.error('Помилка при запиті на логаут:', error);
-    } finally {
-      localStorage.removeItem(AUTH_TOKEN_KEY);
-    }
+    localStorage.removeItem(AUTH_TOKEN_KEY);
   },
 
   getToken(): string | null {

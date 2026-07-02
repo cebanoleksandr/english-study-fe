@@ -10,10 +10,10 @@ export interface AuthResponse {
 
 export interface RegisterDto {
   email: string;
-  password?: string;
+  password: string;
 }
 
 export interface LoginDto {
   email: string;
-  password?: string;
+  password: string;
 }

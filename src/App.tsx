@@ -1,17 +1,7 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Outlet } from "react-router-dom";
 
 function App() {
-  return (
-    <Box>
-      <Typography variant="h4" gutterBottom>
-        Hello MUI
-      </Typography>
-
-      <Button variant="contained" color="primary">
-        Click me
-      </Button>
-    </Box>
-  );
+  return <Outlet />;
 }
 
 export default App;

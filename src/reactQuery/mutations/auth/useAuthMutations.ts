@@ -14,7 +14,7 @@ export const useLoginMutation = () => {
     onSuccess: (data) => {
       console.log('Успішний вхід, користувач:', data.user);
       // Тут можна оновити глобальний стейт користувача (наприклад, у Context або Zustand)
-      // Або зробити редірект: window.location.href = '/dashboard';
+      window.location.href = '/app';
     },
     onError: (error) => {
       console.error('Помилка авторизації:', error.message);
@@ -28,7 +28,8 @@ export const useRegisterMutation = () => {
     mutationFn: (dto: RegisterDto) => authService.register(dto),
     onSuccess: (data) => {
       console.log('Успішна реєстрація, користувач:', data.user);
-      // Логіка після успішної реєстрації
+      // Тут можна оновити глобальний стейт користувача (наприклад, у Context або Zustand)
+      window.location.href = '/app';
     },
     onError: (error) => {
       console.error('Помилка реєстрації:', error.message);
