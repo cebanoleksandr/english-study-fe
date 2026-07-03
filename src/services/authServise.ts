@@ -4,7 +4,6 @@ import type { LoginDto, RegisterDto, AuthResponse } from './interfaces';
 
 export const authService = {
   async register(dto: RegisterDto): Promise<AuthResponse> {
-    console.log('I AM HERE');
     const { data } = await api.post<AuthResponse>('/auth/register', dto);
     
     if (data.accessToken) {
