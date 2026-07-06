@@ -8,6 +8,7 @@ import AuthLayout from '../components/layouts/AuthLayout';
 import MainLayout from '../components/layouts/MainLayout';
 import Dashboard from '../pages/Dashboard';
 import Settings from '../pages/Settings';
+import { LessonDetailPage } from '../pages/LessonDetailPage';
 
 const loader = () => {
   const token = localStorage.getItem(AUTH_TOKEN_KEY);
@@ -50,7 +51,11 @@ export const routes: RouteObject[] = [
           {
             path: 'settings',
             Component: Settings,
-          }
+          },
+          {
+            path: 'lessons/:id',
+            Component: LessonDetailPage,
+          },
         ],
       },
       {
