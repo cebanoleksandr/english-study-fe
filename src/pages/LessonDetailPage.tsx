@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   Container,
@@ -26,6 +27,7 @@ import { useSubmitQuiz } from '../reactQuery/mutations/lessons/useSubmitQuiz';
 import type { QuizResult } from '../services/interfaces';
 
 export const LessonDetailPage = () => {
+  const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
@@ -64,7 +66,7 @@ export const LessonDetailPage = () => {
           setQuizResult(resultData);
         },
         onError: () => {
-          alert('Сталася помилка під час перевірки вікторини.');
+          alert(t('lessonDetail.quizSubmitError'));
         },
       }
     );
@@ -82,10 +84,10 @@ export const LessonDetailPage = () => {
     return (
       <Container maxWidth="lg" sx={{ mt: 4 }}>
         <Alert severity="error">
-          Помилка завантаження уроку. Можливо, він був видалений або не існує.
+          {t('lessonDetail.loadError')}
         </Alert>
         <Button sx={{ mt: 2 }} onClick={() => navigate(-1)} variant="outlined">
-          Повернутися назад
+          {t('lessonDetail.goBack')}
         </Button>
       </Container>
     );
@@ -97,7 +99,7 @@ export const LessonDetailPage = () => {
     <Container maxWidth="lg" sx={{ py: 4 }}>
       <Box sx={{ mb: 3 }}>
         <Button onClick={() => navigate(-1)} variant="text" sx={{ mb: 2 }}>
-          ← Назад до списку
+          {t('lessonDetail.backToList')}
         </Button>
 
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
@@ -111,23 +113,23 @@ export const LessonDetailPage = () => {
           />
         </Box>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-          Створено: {new Date(lesson.createdAt).toLocaleDateString()}
+          {t('lessonDetail.createdAt')} {new Date(lesson.createdAt).toLocaleDateString()}
         </Typography>
       </Box>
 
       {lesson.words && lesson.words.length > 0 && (
         <Paper elevation={2} sx={{ p: 3, mb: 4, borderRadius: 2 }}>
           <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
-            📚 Словник (Vocabulary)
+            {t('lessonDetail.vocabulary')}
           </Typography>
           <Divider sx={{ mb: 2 }} />
           <TableContainer>
             <Table size="small">
               <TableHead>
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 'bold' }}>Слово</TableCell>
-                  <TableCell sx={{ fontWeight: 'bold' }}>Транскрипція</TableCell>
-                  <TableCell sx={{ fontWeight: 'bold' }}>Переклад</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>{t('lessonDetail.word')}</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>{t('lessonDetail.transcription')}</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>{t('lessonDetail.translation')}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -147,7 +149,7 @@ export const LessonDetailPage = () => {
       {lesson.text && (
         <Paper elevation={2} sx={{ p: 3, mb: 4, borderRadius: 2 }}>
           <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
-            📖 Текст (Reading)
+            {t('lessonDetail.text')}
           </Typography>
           <Divider sx={{ mb: 2 }} />
           <Typography 
@@ -163,12 +165,16 @@ export const LessonDetailPage = () => {
         <Paper elevation={2} sx={{ p: 3, mb: 4, borderRadius: 2 }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, flexWrap: 'wrap', gap: 2 }}>
             <Typography variant="h5" sx={{ fontWeight: 600 }}>
-              ✍️ Вікторина (Quiz)
+              {t('lessonDetail.quiz')}
             </Typography>
-            
+
             {quizResult && (
               <Chip
-                label={`Ваш бал: ${quizResult.score}% (${quizResult.correctAnswers} з ${quizResult.totalQuestions})`}
+                label={t('lessonDetail.yourScore', {
+                  score: quizResult.score,
+                  correct: quizResult.correctAnswers,
+                  total: quizResult.totalQuestions,
+                })}
                 color={quizResult.score >= 80 ? 'success' : quizResult.score >= 50 ? 'warning' : 'error'}
                 sx={{ fontWeight: 'bold', fontSize: '1.1rem', py: 2.5 }}
               />
@@ -248,10 +254,10 @@ export const LessonDetailPage = () => {
                           />
                           
                           {quizResult && option === resultDetail?.correctAnswer && (
-                            <Chip label="Правильна відповідь" size="small" color="success" sx={{ mr: 2 }} />
+                            <Chip label={t('lessonDetail.correctAnswer')} size="small" color="success" sx={{ mr: 2 }} />
                           )}
                           {quizResult && isSelected && !resultDetail?.isCorrect && (
-                            <Chip label="Ваша відповідь" size="small" color="error" sx={{ mr: 2 }} />
+                            <Chip label={t('lessonDetail.yourAnswer')} size="small" color="error" sx={{ mr: 2 }} />
                           )}
                         </ListItem>
                       );
@@ -273,7 +279,7 @@ export const LessonDetailPage = () => {
                 startIcon={isSubmitting ? <CircularProgress size={20} color="inherit" /> : null}
                 sx={{ minWidth: '200px' }}
               >
-                {isSubmitting ? 'Перевірка...' : 'Завершити тест'}
+                {isSubmitting ? t('lessonDetail.checking') : t('lessonDetail.finishQuiz')}
               </Button>
             </Box>
           )}

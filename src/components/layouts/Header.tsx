@@ -1,4 +1,5 @@
 import { useState, type MouseEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AppBar, IconButton, Toolbar, Typography, Box, Avatar, Menu, MenuItem, ListItemIcon } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import LogoutIcon from '@mui/icons-material/Logout';
@@ -16,6 +17,7 @@ export const Header = ({
   drawerWidth, 
   handleDrawerToggle,
 }: HeaderProps) => {
+  const { t } = useTranslation();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [isLogoutPopupOpen, setIsLogoutPopupOpen] = useState(false);
   const isMenuOpen = Boolean(anchorEl);
@@ -62,7 +64,7 @@ export const Header = ({
         </IconButton>
         
         <Typography variant="h6" noWrap component="div">
-          Main Layout
+          {t('layout.appName')}
         </Typography>
 
         <Box 
@@ -81,10 +83,10 @@ export const Header = ({
           }}
         >
           <Typography variant="body2" sx={{ display: { xs: 'none', 'sm': 'block' } }}>
-            {user?.email || 'Loading...'}
+            {user?.email || t('layout.loading')}
           </Typography>
           <Avatar
-            alt={user?.email || 'User Avatar'}
+            alt={user?.email || t('layout.userAvatar')}
             src={''}
             sx={{ width: 36, height: 36, bgcolor: 'secondary.main' }}
           >
@@ -107,18 +109,14 @@ export const Header = ({
           }}
         >
           <MenuItem sx={{ display: { xs: 'block', sm: 'none' }, pointerEvents: 'none', opacity: 0.6 }}>
-            <Typography variant="body2" noWrap>{user?.email || 'Loading...'}</Typography>
-          </MenuItem>
-          
-          <MenuItem onClick={handleMenuClose}>
-            Profile
+            <Typography variant="body2" noWrap>{user?.email || t('layout.loading')}</Typography>
           </MenuItem>
 
           <MenuItem onClick={onOpenLogoutPopup} sx={{ color: 'error.main' }}>
             <ListItemIcon sx={{ color: 'error.main' }}>
               <LogoutIcon fontSize="small" />
             </ListItemIcon>
-            Logout
+            {t('layout.logout')}
           </MenuItem>
         </Menu>
       </Toolbar>

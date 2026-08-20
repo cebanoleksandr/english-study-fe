@@ -1,4 +1,5 @@
 import { Link as RouterLink, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Divider,
@@ -30,6 +31,7 @@ export const Sidebar = ({
   handleDrawerTransitionEnd,
 }: SidebarProps) => {
   const location = useLocation();
+  const { t } = useTranslation();
 
   const drawerContent = (
     <div>
@@ -37,26 +39,26 @@ export const Sidebar = ({
         bgcolor: 'primary.main',
         color: 'primary.contrastText',
       }}>
-        <Typography 
-          variant="h6" 
-          noWrap 
+        <Typography
+          variant="h6"
+          noWrap
           component="div"
           sx={{
             fontWeight: 'bold',
           }}
-        > 
-          English Study
+        >
+          {t('layout.appName')}
         </Typography>
       </Toolbar>
       <Divider />
       <List>
         {[{
-          text: 'Dashboard',
+          text: t('layout.dashboard'),
           path: '/app',
           icon: <InboxIcon />
         },
         {
-          text: 'Settings',
+          text: t('layout.settings'),
           path: '/app/settings',
           icon: <SettingsIcon />
         }].map((item) => {

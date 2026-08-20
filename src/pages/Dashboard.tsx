@@ -1,4 +1,5 @@
-import { use, useState } from 'react';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Container,
   Box,
@@ -18,6 +19,7 @@ import { CreateLessonPopup } from '../components/popups/CreateLessonPopup';
 import { useNavigate } from 'react-router-dom';
 
 const Dashboard = () => {
+  const { t } = useTranslation();
   const { data: lessons, isLoading, error } = useLessons();
   const [searchQuery, setSearchQuery] = useState('');
   const [isCreateLessonPopupOpen, setIsCreateLessonPopupOpen] = useState(false);
@@ -43,7 +45,7 @@ const Dashboard = () => {
   if (error) {
     return (
       <Container maxWidth="lg" sx={{ mt: 4 }}>
-        <Alert severity="error">Помилка завантаження уроків</Alert>
+        <Alert severity="error">{t('dashboard.loadError')}</Alert>
       </Container>
     );
   }
@@ -62,7 +64,7 @@ const Dashboard = () => {
       >
         <TextField
           variant="outlined"
-          placeholder="Пошук за темою..."
+          placeholder={t('dashboard.searchPlaceholder')}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           size="small"
@@ -74,7 +76,7 @@ const Dashboard = () => {
           onClick={() => setIsCreateLessonPopupOpen(true)}
           sx={{ py: 1 }}
         >
-          Створити урок
+          {t('dashboard.createLesson')}
         </Button>
       </Box>
 
@@ -112,10 +114,10 @@ const Dashboard = () => {
                   </Box>
                   
                   <Typography variant="body2" color="text.secondary" sx={{ mb: 0.5 }}>
-                    Слів у словнику: {lesson.words?.length || 0}
+                    {t('dashboard.wordsCount', { count: lesson.words?.length || 0 })}
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
-                    Запитань у вікторині: {lesson.quiz?.length || 0}
+                    {t('dashboard.questionsCount', { count: lesson.quiz?.length || 0 })}
                   </Typography>
                 </CardContent>
 
@@ -124,7 +126,7 @@ const Dashboard = () => {
                     {new Date(lesson.createdAt).toLocaleDateString()}
                   </Typography>
                   <Button size="small" variant="outlined" onClick={() => navigateToLesson(lesson.id)}>
-                    Відкрити
+                    {t('dashboard.open')}
                   </Button>
                 </CardActions>
               </Card>
@@ -134,9 +136,9 @@ const Dashboard = () => {
       ) : (
         <Box sx={{ textAlign: "center", mt: 8 }}>
           <Typography variant="h6" color="text.secondary">
-            {searchQuery 
-              ? 'За вашим запитом нічого не знайдено' 
-              : 'У вас ще немає створених уроків'}
+            {searchQuery
+              ? t('dashboard.noResults')
+              : t('dashboard.noLessons')}
           </Typography>
         </Box>
       )}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { Box, CssBaseline, Toolbar } from '@mui/material';
+import { Box, Toolbar } from '@mui/material';
 import { Header } from './Header';
 import { Sidebar } from './Sidebar';
 
@@ -27,8 +27,7 @@ export const MainLayout = () => {
 
   return (
     <Box sx={{ display: 'flex' }}>
-      <CssBaseline />
-      <Header 
+      <Header
         drawerWidth={DRAWER_WIDTH} 
         handleDrawerToggle={handleDrawerToggle} 
       />

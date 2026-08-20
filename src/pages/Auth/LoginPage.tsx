@@ -1,4 +1,5 @@
 import { useForm, Controller } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { Button, TextField, Box, Typography, Container, Paper, Alert, Link } from '@mui/material';
@@ -10,6 +11,7 @@ import type { LoginDto } from '../../services/interfaces';
 type LoginFormValues = Required<yup.InferType<typeof loginSchema>>;
 
 export const LoginPage = () => {
+  const { t } = useTranslation();
   const { mutate, isPending, error: mutationError } = useLoginMutation();
 
   const { control, handleSubmit, formState: { errors } } = useForm<LoginFormValues>({
@@ -29,12 +31,12 @@ export const LoginPage = () => {
       <Box sx={{ marginTop: 8, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <Paper elevation={3} sx={{ padding: 4, width: '100%' }}>
           <Typography component="h1" variant="h5" align="center" gutterBottom>
-            Sign In
+            {t('auth.login.title')}
           </Typography>
 
           {mutationError && (
             <Alert severity="error" sx={{ mb: 2 }}>
-              {mutationError.message || 'Something went wrong'}
+              {mutationError.message || t('auth.login.genericError')}
             </Alert>
           )}
 
@@ -49,7 +51,7 @@ export const LoginPage = () => {
                   required
                   fullWidth
                   id="email"
-                  label="Email Address"
+                  label={t('auth.login.email')}
                   autoComplete="email"
                   autoFocus
                   error={!!errors.email}
@@ -74,7 +76,7 @@ export const LoginPage = () => {
                   margin="normal"
                   required
                   fullWidth
-                  label="Password"
+                  label={t('auth.login.password')}
                   type="password"
                   id="password"
                   autoComplete="current-password"
@@ -98,12 +100,12 @@ export const LoginPage = () => {
               sx={{ mt: 2, mb: 2 }}
               disabled={isPending}
             >
-              {isPending ? 'Signing In...' : 'Sign In'}
+              {isPending ? t('auth.login.submitting') : t('auth.login.submit')}
             </Button>
 
             <Box sx={{ textAlign: 'center', mt: 1 }}>
               <Link component={RouterLink} to="/auth/register" variant="body2">
-                {"Don't have an account? Sign Up"}
+                {t('auth.login.noAccount')}
               </Link>
             </Box>
           </Box>

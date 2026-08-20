@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   TextField,
   FormControl,
@@ -22,6 +23,7 @@ interface CreateLessonPopupProps {
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 export const CreateLessonPopup: React.FC<CreateLessonPopupProps> = ({ open, onClose }) => {
+  const { t } = useTranslation();
   const [topic, setTopic] = useState('');
   const [level, setLevel] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -39,12 +41,12 @@ export const CreateLessonPopup: React.FC<CreateLessonPopupProps> = ({ open, onCl
     e.preventDefault();
     
     if (!topic.trim() || !level) {
-      setErrorMsg('Будь ласка, заповніть всі поля');
+      setErrorMsg(t('createLessonPopup.fillAllFields'));
       return;
     }
 
     if (topic.length < 2 || topic.length > 100) {
-      setErrorMsg('Тема повинна містити від 2 до 100 символів');
+      setErrorMsg(t('createLessonPopup.topicLength'));
       return;
     }
 
@@ -57,7 +59,7 @@ export const CreateLessonPopup: React.FC<CreateLessonPopupProps> = ({ open, onCl
           handleClose();
         },
         onError: (err: any) => {
-          setErrorMsg(err?.response?.data?.message || err.message || 'Помилка при створенні уроку');
+          setErrorMsg(err?.response?.data?.message || err.message || t('createLessonPopup.createError'));
         }
       }
     );
@@ -67,7 +69,7 @@ export const CreateLessonPopup: React.FC<CreateLessonPopupProps> = ({ open, onCl
     <BasePopup isVisible={open} onClose={handleClose}>
       <form onSubmit={handleSubmit}>
         <Typography variant="h5" component="h2" sx={{ fontWeight: 'bold', mb: 3 }}>
-          Створити новий урок
+          {t('createLessonPopup.title')}
         </Typography>
         
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, mb: 4 }}>
@@ -80,24 +82,24 @@ export const CreateLessonPopup: React.FC<CreateLessonPopupProps> = ({ open, onCl
           <TextField
             autoFocus
             id="topic"
-            label="Тема уроку (наприклад: Present Simple, Travelling)"
+            label={t('createLessonPopup.topicLabel')}
             type="text"
             fullWidth
             variant="outlined"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             disabled={isPending}
-            placeholder="Введіть тему..."
+            placeholder={t('createLessonPopup.topicPlaceholder')}
           />
-          
+
           <FormControl fullWidth variant="outlined">
-            <InputLabel id="level-label">Рівень англійської</InputLabel>
+            <InputLabel id="level-label">{t('createLessonPopup.levelLabel')}</InputLabel>
             <Select
               labelId="level-label"
               id="level"
               value={level}
               onChange={(e) => setLevel(e.target.value)}
-              label="Рівень англійської"
+              label={t('createLessonPopup.levelLabel')}
               disabled={isPending}
               MenuProps={{
                 sx: { zIndex: 1500 }
@@ -114,17 +116,17 @@ export const CreateLessonPopup: React.FC<CreateLessonPopupProps> = ({ open, onCl
         
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
           <Button onClick={handleClose} disabled={isPending} color="inherit">
-            Скасувати
+            {t('createLessonPopup.cancel')}
           </Button>
-          <Button 
-            type="submit" 
-            variant="contained" 
+          <Button
+            type="submit"
+            variant="contained"
             color="primary"
             disabled={isPending}
             startIcon={isPending ? <CircularProgress size={20} color="inherit" /> : null}
             sx={{ minWidth: '120px' }}
           >
-            {isPending ? 'Генерація...' : 'Створити'}
+            {isPending ? t('createLessonPopup.creating') : t('createLessonPopup.create')}
           </Button>
         </Box>
       </form>

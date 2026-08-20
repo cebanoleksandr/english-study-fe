@@ -38,15 +38,15 @@ const LogoutPopup: FC<IProps> = ({ isVisible, onClose, onLogout }) => {
           align="center"
           sx={{ color: 'neutral.900', fontWeight: 'fontWeightMedium', mb: '8px' }}
         >
-          Logout
+          {t('logoutPopup.title')}
         </Typography>
 
         <Box sx={{ mb: '24px' }}>
           <Typography variant="body2" align="center" sx={{ color: 'neutral.500' }}>
-            Are you sure you want to logout?
+            {t('logoutPopup.confirmText')}
           </Typography>
           <Typography variant="body2" align="center" sx={{ color: 'neutral.500' }}>
-            You will need to login again to access your account.
+            {t('logoutPopup.subtext')}
           </Typography>
         </Box>
 
@@ -63,7 +63,7 @@ const LogoutPopup: FC<IProps> = ({ isVisible, onClose, onLogout }) => {
             }}
             startIcon={<ArrowBackIcon />}
           >
-            Cancel
+            {t('logoutPopup.cancel')}
           </Button>
 
           <Button
@@ -76,7 +76,7 @@ const LogoutPopup: FC<IProps> = ({ isVisible, onClose, onLogout }) => {
             }}
             endIcon={<ArrowForwardIcon />}
           >
-            Confirm
+            {t('logoutPopup.confirm')}
           </Button>
         </Stack>
       </Box>

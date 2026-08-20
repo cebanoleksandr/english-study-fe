@@ -1,4 +1,5 @@
 import { useForm, Controller } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { Button, TextField, Box, Typography, Container, Paper, Alert, Link } from '@mui/material';
@@ -10,6 +11,7 @@ import type { RegisterDto } from '../../services/interfaces';
 type RegisterFormValues = Required<yup.InferType<typeof registerSchema>>;
 
 export const RegisterPage = () => {
+  const { t } = useTranslation();
   const { mutate, isPending, error: mutationError } = useRegisterMutation();
 
   const { control, handleSubmit, formState: { errors } } = useForm<RegisterFormValues>({
@@ -30,12 +32,12 @@ export const RegisterPage = () => {
       <Box sx={{ marginTop: 8, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <Paper elevation={3} sx={{ padding: 4, width: '100%' }}>
           <Typography component="h1" variant="h5" align="center" gutterBottom>
-            Sign Up
+            {t('auth.register.title')}
           </Typography>
 
           {mutationError && (
             <Alert severity="error" sx={{ mb: 2 }}>
-              {mutationError.message || 'Registration failed'}
+              {mutationError.message || t('auth.register.genericError')}
             </Alert>
           )}
 
@@ -50,7 +52,7 @@ export const RegisterPage = () => {
                   required
                   fullWidth
                   id="email"
-                  label="Email Address"
+                  label={t('auth.register.email')}
                   autoComplete="email"
                   error={!!errors.email}
                   helperText={errors.email?.message}
@@ -74,7 +76,7 @@ export const RegisterPage = () => {
                   margin="normal"
                   required
                   fullWidth
-                  label="Password"
+                  label={t('auth.register.password')}
                   type="password"
                   id="password"
                   autoComplete="new-password"
@@ -98,12 +100,12 @@ export const RegisterPage = () => {
               sx={{ mt: 2, mb: 2 }}
               disabled={isPending}
             >
-              {isPending ? 'Signing Up...' : 'Sign Up'}
+              {isPending ? t('auth.register.submitting') : t('auth.register.submit')}
             </Button>
 
             <Box sx={{ textAlign: 'center', mt: 1 }}>
               <Link component={RouterLink} to="/auth/login" variant="body2">
-                {"Already have an account? Sign In"}
+                {t('auth.register.haveAccount')}
               </Link>
             </Box>
           </Box>
