@@ -1,0 +1,94 @@
+{
+  "layout": {
+    "appName": "English Study",
+    "dashboard": "Panel",
+    "settings": "Configuración",
+    "loading": "Cargando...",
+    "userAvatar": "Avatar del usuario",
+    "profile": "Perfil",
+    "logout": "Cerrar sesión"
+  },
+  "logoutPopup": {
+    "title": "Cerrar sesión",
+    "confirmText": "¿Estás seguro de que quieres cerrar sesión?",
+    "subtext": "Deberás iniciar sesión de nuevo para acceder a tu cuenta.",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar"
+  },
+  "auth": {
+    "login": {
+      "title": "Iniciar sesión",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Iniciar sesión",
+      "submitting": "Iniciando sesión...",
+      "noAccount": "¿No tienes cuenta? Regístrate",
+      "genericError": "Algo salió mal"
+    },
+    "register": {
+      "title": "Registrarse",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Registrarse",
+      "submitting": "Registrando...",
+      "haveAccount": "¿Ya tienes cuenta? Inicia sesión",
+      "genericError": "No se pudo completar el registro"
+    }
+  },
+  "dashboard": {
+    "searchPlaceholder": "Buscar por tema...",
+    "createLesson": "Crear lección",
+    "loadError": "Error al cargar las lecciones",
+    "wordsCount": "Palabras en el vocabulario: {{count}}",
+    "questionsCount": "Preguntas del cuestionario: {{count}}",
+    "open": "Abrir",
+    "noResults": "No se encontraron resultados para tu búsqueda",
+    "noLessons": "Aún no tienes lecciones creadas"
+  },
+  "createLessonPopup": {
+    "title": "Crear nueva lección",
+    "fillAllFields": "Por favor, completa todos los campos",
+    "topicLength": "El tema debe tener entre 2 y 100 caracteres",
+    "topicLabel": "Tema de la lección (p. ej.: Present Simple, Travelling)",
+    "topicPlaceholder": "Introduce el tema...",
+    "levelLabel": "Nivel de inglés",
+    "cancel": "Cancelar",
+    "create": "Crear",
+    "creating": "Generando...",
+    "createError": "Error al crear la lección"
+  },
+  "lessonDetail": {
+    "backToList": "← Volver a la lista",
+    "createdAt": "Creado:",
+    "vocabulary": "📚 Vocabulario (Vocabulary)",
+    "word": "Palabra",
+    "transcription": "Transcripción",
+    "translation": "Traducción",
+    "text": "📖 Texto (Reading)",
+    "quiz": "✍️ Cuestionario (Quiz)",
+    "yourScore": "Tu puntuación: {{score}}% ({{correct}} de {{total}})",
+    "correctAnswer": "Respuesta correcta",
+    "yourAnswer": "Tu respuesta",
+    "finishQuiz": "Finalizar prueba",
+    "checking": "Comprobando...",
+    "quizSubmitError": "Se produjo un error al comprobar el cuestionario.",
+    "loadError": "Error al cargar la lección. Puede que se haya eliminado o no exista.",
+    "goBack": "Volver"
+  },
+  "settings": {
+    "title": "Configuración",
+    "language": "Idioma",
+    "theme": "Tema"
+  },
+  "languages": {
+    "uk": "Ucraniano",
+    "en": "Inglés",
+    "ru": "Ruso",
+    "pl": "Polaco",
+    "es": "Español"
+  },
+  "themeModes": {
+    "light": "Claro",
+    "dark": "Oscuro"
+  }
+}

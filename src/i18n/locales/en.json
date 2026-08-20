@@ -1,0 +1,94 @@
+{
+  "layout": {
+    "appName": "English Study",
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "loading": "Loading...",
+    "userAvatar": "User Avatar",
+    "profile": "Profile",
+    "logout": "Logout"
+  },
+  "logoutPopup": {
+    "title": "Logout",
+    "confirmText": "Are you sure you want to logout?",
+    "subtext": "You will need to login again to access your account.",
+    "cancel": "Cancel",
+    "confirm": "Confirm"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign In",
+      "email": "Email Address",
+      "password": "Password",
+      "submit": "Sign In",
+      "submitting": "Signing In...",
+      "noAccount": "Don't have an account? Sign Up",
+      "genericError": "Something went wrong"
+    },
+    "register": {
+      "title": "Sign Up",
+      "email": "Email Address",
+      "password": "Password",
+      "submit": "Sign Up",
+      "submitting": "Signing Up...",
+      "haveAccount": "Already have an account? Sign In",
+      "genericError": "Registration failed"
+    }
+  },
+  "dashboard": {
+    "searchPlaceholder": "Search by topic...",
+    "createLesson": "Create lesson",
+    "loadError": "Error loading lessons",
+    "wordsCount": "Words in vocabulary: {{count}}",
+    "questionsCount": "Quiz questions: {{count}}",
+    "open": "Open",
+    "noResults": "No results found for your search",
+    "noLessons": "You don't have any lessons yet"
+  },
+  "createLessonPopup": {
+    "title": "Create new lesson",
+    "fillAllFields": "Please fill in all fields",
+    "topicLength": "Topic must be between 2 and 100 characters",
+    "topicLabel": "Lesson topic (e.g. Present Simple, Travelling)",
+    "topicPlaceholder": "Enter topic...",
+    "levelLabel": "English level",
+    "cancel": "Cancel",
+    "create": "Create",
+    "creating": "Generating...",
+    "createError": "Error creating lesson"
+  },
+  "lessonDetail": {
+    "backToList": "← Back to list",
+    "createdAt": "Created:",
+    "vocabulary": "📚 Vocabulary",
+    "word": "Word",
+    "transcription": "Transcription",
+    "translation": "Translation",
+    "text": "📖 Text (Reading)",
+    "quiz": "✍️ Quiz",
+    "yourScore": "Your score: {{score}}% ({{correct}} of {{total}})",
+    "correctAnswer": "Correct answer",
+    "yourAnswer": "Your answer",
+    "finishQuiz": "Finish quiz",
+    "checking": "Checking...",
+    "quizSubmitError": "An error occurred while checking the quiz.",
+    "loadError": "Error loading lesson. It may have been deleted or doesn't exist.",
+    "goBack": "Go back"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme"
+  },
+  "languages": {
+    "uk": "Ukrainian",
+    "en": "English",
+    "ru": "Russian",
+    "pl": "Polish",
+    "es": "Spanish"
+  },
+  "themeModes": {
+    "light": "Light",
+    "dark": "Dark"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "layout": {
+    "appName": "English Study",
+    "dashboard": "Panel główny",
+    "settings": "Ustawienia",
+    "loading": "Ładowanie...",
+    "userAvatar": "Awatar użytkownika",
+    "profile": "Profil",
+    "logout": "Wyloguj się"
+  },
+  "logoutPopup": {
+    "title": "Wylogowanie",
+    "confirmText": "Czy na pewno chcesz się wylogować?",
+    "subtext": "Aby uzyskać dostęp do konta, musisz zalogować się ponownie.",
+    "cancel": "Anuluj",
+    "confirm": "Potwierdź"
+  },
+  "auth": {
+    "login": {
+      "title": "Logowanie",
+      "email": "Adres e-mail",
+      "password": "Hasło",
+      "submit": "Zaloguj się",
+      "submitting": "Logowanie...",
+      "noAccount": "Nie masz konta? Zarejestruj się",
+      "genericError": "Coś poszło nie tak"
+    },
+    "register": {
+      "title": "Rejestracja",
+      "email": "Adres e-mail",
+      "password": "Hasło",
+      "submit": "Zarejestruj się",
+      "submitting": "Rejestracja...",
+      "haveAccount": "Masz już konto? Zaloguj się",
+      "genericError": "Rejestracja nie powiodła się"
+    }
+  },
+  "dashboard": {
+    "searchPlaceholder": "Szukaj według tematu...",
+    "createLesson": "Utwórz lekcję",
+    "loadError": "Błąd wczytywania lekcji",
+    "wordsCount": "Słów w słowniku: {{count}}",
+    "questionsCount": "Pytań w quizie: {{count}}",
+    "open": "Otwórz",
+    "noResults": "Nie znaleziono wyników dla Twojego zapytania",
+    "noLessons": "Nie masz jeszcze utworzonych lekcji"
+  },
+  "createLessonPopup": {
+    "title": "Utwórz nową lekcję",
+    "fillAllFields": "Proszę wypełnić wszystkie pola",
+    "topicLength": "Temat musi zawierać od 2 do 100 znaków",
+    "topicLabel": "Temat lekcji (np. Present Simple, Travelling)",
+    "topicPlaceholder": "Wpisz temat...",
+    "levelLabel": "Poziom angielskiego",
+    "cancel": "Anuluj",
+    "create": "Utwórz",
+    "creating": "Generowanie...",
+    "createError": "Błąd podczas tworzenia lekcji"
+  },
+  "lessonDetail": {
+    "backToList": "← Powrót do listy",
+    "createdAt": "Utworzono:",
+    "vocabulary": "📚 Słownictwo (Vocabulary)",
+    "word": "Słowo",
+    "transcription": "Transkrypcja",
+    "translation": "Tłumaczenie",
+    "text": "📖 Tekst (Reading)",
+    "quiz": "✍️ Quiz",
+    "yourScore": "Twój wynik: {{score}}% ({{correct}} z {{total}})",
+    "correctAnswer": "Poprawna odpowiedź",
+    "yourAnswer": "Twoja odpowiedź",
+    "finishQuiz": "Zakończ test",
+    "checking": "Sprawdzanie...",
+    "quizSubmitError": "Wystąpił błąd podczas sprawdzania quizu.",
+    "loadError": "Błąd wczytywania lekcji. Mogła zostać usunięta lub nie istnieje.",
+    "goBack": "Wróć"
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "language": "Język",
+    "theme": "Motyw"
+  },
+  "languages": {
+    "uk": "Ukraiński",
+    "en": "Angielski",
+    "ru": "Rosyjski",
+    "pl": "Polski",
+    "es": "Hiszpański"
+  },
+  "themeModes": {
+    "light": "Jasny",
+    "dark": "Ciemny"
+  }
+}

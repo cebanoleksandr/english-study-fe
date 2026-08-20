@@ -1,0 +1,94 @@
+{
+  "layout": {
+    "appName": "English Study",
+    "dashboard": "Дашборд",
+    "settings": "Настройки",
+    "loading": "Загрузка...",
+    "userAvatar": "Аватар пользователя",
+    "profile": "Профиль",
+    "logout": "Выйти"
+  },
+  "logoutPopup": {
+    "title": "Выход",
+    "confirmText": "Вы уверены, что хотите выйти?",
+    "subtext": "Вам нужно будет снова войти, чтобы получить доступ к своему аккаунту.",
+    "cancel": "Отмена",
+    "confirm": "Подтвердить"
+  },
+  "auth": {
+    "login": {
+      "title": "Вход",
+      "email": "Электронная почта",
+      "password": "Пароль",
+      "submit": "Войти",
+      "submitting": "Вход...",
+      "noAccount": "Нет аккаунта? Зарегистрироваться",
+      "genericError": "Что-то пошло не так"
+    },
+    "register": {
+      "title": "Регистрация",
+      "email": "Электронная почта",
+      "password": "Пароль",
+      "submit": "Зарегистрироваться",
+      "submitting": "Регистрация...",
+      "haveAccount": "Уже есть аккаунт? Войти",
+      "genericError": "Не удалось зарегистрироваться"
+    }
+  },
+  "dashboard": {
+    "searchPlaceholder": "Поиск по теме...",
+    "createLesson": "Создать урок",
+    "loadError": "Ошибка загрузки уроков",
+    "wordsCount": "Слов в словаре: {{count}}",
+    "questionsCount": "Вопросов в викторине: {{count}}",
+    "open": "Открыть",
+    "noResults": "По вашему запросу ничего не найдено",
+    "noLessons": "У вас пока нет созданных уроков"
+  },
+  "createLessonPopup": {
+    "title": "Создать новый урок",
+    "fillAllFields": "Пожалуйста, заполните все поля",
+    "topicLength": "Тема должна содержать от 2 до 100 символов",
+    "topicLabel": "Тема урока (например: Present Simple, Travelling)",
+    "topicPlaceholder": "Введите тему...",
+    "levelLabel": "Уровень английского",
+    "cancel": "Отмена",
+    "create": "Создать",
+    "creating": "Генерация...",
+    "createError": "Ошибка при создании урока"
+  },
+  "lessonDetail": {
+    "backToList": "← Назад к списку",
+    "createdAt": "Создано:",
+    "vocabulary": "📚 Словарь (Vocabulary)",
+    "word": "Слово",
+    "transcription": "Транскрипция",
+    "translation": "Перевод",
+    "text": "📖 Текст (Reading)",
+    "quiz": "✍️ Викторина (Quiz)",
+    "yourScore": "Ваш балл: {{score}}% ({{correct}} из {{total}})",
+    "correctAnswer": "Правильный ответ",
+    "yourAnswer": "Ваш ответ",
+    "finishQuiz": "Завершить тест",
+    "checking": "Проверка...",
+    "quizSubmitError": "Произошла ошибка при проверке викторины.",
+    "loadError": "Ошибка загрузки урока. Возможно, он был удален или не существует.",
+    "goBack": "Вернуться назад"
+  },
+  "settings": {
+    "title": "Настройки",
+    "language": "Язык",
+    "theme": "Тема"
+  },
+  "languages": {
+    "uk": "Украинский",
+    "en": "Английский",
+    "ru": "Русский",
+    "pl": "Польский",
+    "es": "Испанский"
+  },
+  "themeModes": {
+    "light": "Светлая",
+    "dark": "Темная"
+  }
+}
