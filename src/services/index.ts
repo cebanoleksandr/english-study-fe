@@ -26,8 +26,8 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       localStorage.removeItem(AUTH_TOKEN_KEY);
       
-      if (!window.location.pathname.includes('/login')) {
-        window.location.href = '/auth/login';
+      if (!window.location.hash.includes('/login')) {
+        window.location.href = '/#/auth/login';
       }
     }
     return Promise.reject(error);
