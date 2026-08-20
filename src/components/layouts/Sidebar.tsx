@@ -66,9 +66,10 @@ export const Sidebar = ({
 
           return (
             <ListItem key={item.text} disablePadding>
-              <ListItemButton 
-                component={RouterLink} 
+              <ListItemButton
+                component={RouterLink}
                 to={item.path}
+                onClick={handleDrawerClose}
                 selected={isSelected}
                 sx={{
                   '&.Mui-selected': {

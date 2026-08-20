@@ -43,6 +43,7 @@ export const MainLayout = () => {
         component="main"
         sx={{
           flexGrow: 1,
+          minWidth: 0,
           p: 3,
           width: { sm: `calc(100% - ${DRAWER_WIDTH}px)` },
         }}

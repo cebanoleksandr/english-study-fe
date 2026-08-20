@@ -225,8 +225,9 @@ export const LessonDetailPage = () => {
                           key={oIndex} 
                           disablePadding 
                           onClick={() => handleSelectOption(qIndex, option)}
-                          sx={{ 
-                            mb: 1, 
+                          sx={{
+                            mb: 1,
+                            flexWrap: 'wrap',
                             border: '1px solid',
                             borderColor,
                             borderRadius: 1,
@@ -238,26 +239,28 @@ export const LessonDetailPage = () => {
                             }
                           }}
                         >
-                          <Radio 
+                          <Radio
                             checked={isSelected}
                             disabled={!!quizResult}
                             color={radioColor}
                             sx={{ p: 1, ml: 1 }}
                           />
-                          <ListItemText 
-                            primary={option} 
-                            sx={{ 
-                              m: 0, 
+                          <ListItemText
+                            primary={option}
+                            sx={{
+                              m: 0,
+                              flexBasis: 0,
+                              minWidth: '120px',
                               color: textColor,
                               fontWeight: isSelected || (quizResult && option === resultDetail?.correctAnswer) ? 'bold' : 'normal'
-                            }} 
+                            }}
                           />
-                          
+
                           {quizResult && option === resultDetail?.correctAnswer && (
-                            <Chip label={t('lessonDetail.correctAnswer')} size="small" color="success" sx={{ mr: 2 }} />
+                            <Chip label={t('lessonDetail.correctAnswer')} size="small" color="success" sx={{ m: 1, ml: 0 }} />
                           )}
                           {quizResult && isSelected && !resultDetail?.isCorrect && (
-                            <Chip label={t('lessonDetail.yourAnswer')} size="small" color="error" sx={{ mr: 2 }} />
+                            <Chip label={t('lessonDetail.yourAnswer')} size="small" color="error" sx={{ m: 1, ml: 0 }} />
                           )}
                         </ListItem>
                       );

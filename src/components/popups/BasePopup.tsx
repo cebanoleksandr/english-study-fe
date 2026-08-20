@@ -33,7 +33,8 @@ const BasePopup: FC<IProps> = ({ isVisible, onClose, children }) => {
 
           <motion.div
             key="modal"
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-w-120 m-0
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-32px)]
+                       sm:min-w-120 sm:w-auto max-w-120 max-h-[85vh] overflow-y-auto m-0
                        z-1400 shadow-lg p-4"
             style={{
               backgroundColor: theme.palette.background.paper,
